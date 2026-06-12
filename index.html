@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GREEN-API Test Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Тестовое задание</p>
+            <h1>GREEN-API • Техническая поддержка 2 линии</h1>
+            <p class="description">
+              Введите параметры подключения к инстансу и вызывайте методы GREEN-API прямо на этой странице.
+            </p>
+          </div>
+          <div class="status-pill" id="connection-state">Ожидание данных</div>
+        </header>
+
+        <form class="credentials" onsubmit="event.preventDefault();">
+          <label>
+            <span>idInstance</span>
+            <input id="idInstance" name="idInstance" placeholder="Введите idInstance" />
+          </label>
+          <label>
+            <span>ApiTokenInstance</span>
+            <input id="apiTokenInstance" name="apiTokenInstance" placeholder="Введите ApiTokenInstance" />
+          </label>
+        </form>
+
+        <div class="actions">
+          <button class="action-btn" data-action="getSettings">getSettings</button>
+          <button class="action-btn" data-action="getStateInstance">getStateInstance</button>
+          <button class="action-btn" data-action="sendMessage">sendMessage</button>
+          <button class="action-btn" data-action="sendFileByUrl">sendFileByUrl</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Chat ID</span>
+            <input id="chatId" placeholder="например: 79161234567@c.us" />
+          </label>
+          <label>
+            <span>Текст сообщения</span>
+            <textarea id="messageText" rows="3">Привет из GREEN-API</textarea>
+          </label>
+          <label>
+            <span>URL файла</span>
+            <input id="fileUrl" placeholder="https://example.com/file.pdf" />
+          </label>
+        </div>
+
+        <section class="response-panel">
+          <div class="response-header">
+            <h2>Ответ методов</h2>
+            <span id="last-action">Ожидание</span>
+          </div>
+          <textarea id="responseOutput" readonly placeholder="Здесь появится результат вызова GREEN-API..."></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
